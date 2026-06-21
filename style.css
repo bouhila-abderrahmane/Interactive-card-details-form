@@ -1,0 +1,342 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: red;
+}
+
+body{
+    background-image: url(images/bg-main-mobile.png);
+    background-repeat: no-repeat;
+    background-size:100% 35% ;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;    
+}
+main{
+    padding: 10vw 5vw;
+}
+.cards{
+    display: flex;
+    flex-flow: column;
+    width:100%;
+
+}
+.card_back{
+    position: relative;
+    order:1;
+    width:85%;
+    height:40vw;
+    background-image: url(images/bg-card-back.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    align-self: flex-end;
+    border-radius:8px ;
+}
+.card_back p{
+    font-size: 4vw;
+    position: absolute;
+    top:45%;
+    right:12%;
+    color: white;
+}
+.card_front{
+    z-index: 2;
+    margin-block-start:-16vw ;
+    order:2;
+    width:85%;
+    height:fit-content;
+    background-image: url(images/bg-card-front.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    padding: 5vw;
+    border-radius:8px ;    
+}
+.card_front img{
+    width:15vw;
+    margin-block-end: 10vw;
+}
+.card_front p{
+    letter-spacing: 0.5vw;
+    font-size: 5vw;
+    color: white;
+    margin-block-end: 4vw;
+}
+.span{
+    font-size: 2.6vw;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+form{
+    margin-block-start:10vw ;
+    height:fit-content;
+    display: flex;
+    flex-direction: column;
+    gap:5vw;
+    width:100%;
+}
+.line1 input , .line2 input{
+    width:100%;
+}
+.line3{
+    display: flex;
+    justify-content: center;
+}
+.code{
+    width:50%;
+}
+.code_border{
+    width:100%;
+}
+.code input{
+    width: 100%;
+}
+form p {
+    margin-block-end: 2vw;
+    font-size: 2vw;
+    letter-spacing: 0.6vw;
+    font-weight: 600;
+}
+.M,.Y{
+    width:40%;
+}
+.month , .year {
+    width:100%;
+}
+.date{
+    width:50%;
+}
+.date_input{
+    display: flex;
+    gap:3vw;
+}
+input,button{
+    height:11vw;
+    border-radius: 10px;
+    border:solid hsl(270, 3%, 87%)0.5px;
+    outline: none;
+}
+input::placeholder{
+    color:hsl(212, 12%, 71%) ;
+    font-size: 4vw;
+}
+input{
+    padding-inline-start:4vw ;
+    font-size: 4vw;
+}
+button{
+    width:100%;
+    background-color:hsl(278, 68%, 11%);
+    color: white;
+    font-size: 4vw;
+}
+.input_border{
+    padding:1.5px;
+    border-radius: 12px;
+}
+/* thank you page*/
+.thank_you{
+    margin-block-start:12vw ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:4vw;
+}
+.thank_you img{
+    width:20vw;
+}
+.title{
+    font-size: 6vw;
+    font-weight:600;
+    letter-spacing: 1vw;
+}
+.details{
+    font-size: 5vw;
+    color: hsl(212, 12%, 71%);
+}
+.thank_you button{
+    margin-block-start: 8vw;
+    height:15vw;
+    border-radius: 7px;
+}
+
+
+/* active state */
+input,button{
+    cursor: pointer;
+}
+.error{
+    margin-block-start: 2vw;
+    color: hsl(0, 100%, 66%);
+}
+.input_error{
+    outline: solid hsl(0, 100%, 66%) 0.7px;
+}
+
+.input_border:focus-within{
+    background:linear-gradient(
+        to right,
+        hsl(249, 99%, 64%),
+        hsl(278, 94%, 30%)
+    );
+}
+/* desktop version */
+
+/* DESKTOP */
+@media (min-width:1024px){
+
+    body{
+        background-image:url(images/bg-main-desktop.png);
+        background-repeat:no-repeat;
+        background-size:33% 100%;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    main{
+        width:100%;
+        max-width:1440px;
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:18rem;
+        padding-inline:8rem;
+    }
+
+    /* CARDS */
+
+    .cards{
+        width:450px;
+        height:500px;
+        position:relative;
+        flex-shrink:0;
+    }
+
+    .card_front{
+        width:447px;
+        height:245px;
+        position:absolute;
+        top:0;
+        left:0;
+
+        margin:0;
+        padding:2rem;
+
+        border-radius:10px;
+    }
+
+    .card_back{
+        width:447px;
+        height:245px;
+
+        position:absolute;
+        right:-90px;
+        bottom:0;
+
+        border-radius:10px;
+    }
+
+    .card_back p{
+        font-size:14px;
+        top:110px;
+        right:55px;
+    }
+
+    .card_front img{
+        width:85px;
+        margin-bottom:4rem;
+    }
+
+    .card_front p{
+        font-size:1.9rem;
+        letter-spacing:4px;
+        margin-bottom:1.5rem;
+    }
+
+    .span{
+        font-size:0.9rem;
+    }
+
+    /* FORM */
+
+    .confirmation{
+        width:380px;
+    }
+
+    form{
+        width:100%;
+        margin:0;
+        gap:1.5rem;
+    }
+
+    form p{
+        font-size:0.75rem;
+        letter-spacing:2px;
+        margin-bottom:0.5rem;
+    }
+
+    input{
+        height:50px;
+        font-size:1rem;
+        padding-left:1rem;
+    }
+
+    input::placeholder{
+        font-size:1rem;
+    }
+
+    button{
+        height:55px;
+        font-size:1rem;
+    }
+
+    .date_input{
+        gap:0.75rem;
+    }
+
+    .line3{
+        align-items:flex-start;
+        gap:1rem;
+    }
+
+    .date{
+        width:50%;
+    }
+
+    .code{
+        width:50%;
+    }
+
+    /* THANK YOU */
+
+    .thank_you{
+        width:380px;
+        margin:0;
+    }
+
+    .thank_you img{
+        width:80px;
+    }
+
+    .title{
+        font-size:1.8rem;
+    }
+
+    .details{
+        font-size:1rem;
+    }
+
+    .thank_you button{
+        height:55px;
+        margin-top:1rem;
+    }
+}
+.hide{
+    display: none;
+}

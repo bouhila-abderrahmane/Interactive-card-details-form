@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Interactive card details form</title>
+
+</head>
+<body>
+  <main>
+    <div class="cards">
+        <div class="card_front">
+          <img src="images/card-logo.svg" alt="two circles">
+          <div class="text">
+            <p id="number_output">0000 0000 0000 0000</p>
+            <div class="span">
+              <span id="name_output">JANE APPLESEED</span>
+              <span>
+                <Span id="month_output">00</Span>
+                /
+                <span id="year_output">00</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="card_back">
+          <p id="cvc_output">000</p>
+        </div>
+    </div>
+    <div class="confirmation">
+      <form>
+        <div class="line1">
+          <p>CARDHOLDER NAME</p>
+          <div class="input_border">
+            <input maxlength="30" onkeyup="Show()" id="name_input" type="text" placeholder="e.g. Jane Appleseed">
+          </div>
+          <p id="name_error" class="error hide">Can't be blank</p>
+          <p id="name_invalid" class="error hide">invalid</p>
+        </div>
+        <div class="line2">
+          <p>CARD NUMBER</p>
+          <div class="input_border">
+            <input maxlength="19" minlength="19" onkeyup="Show()" id="number_input" type="text" placeholder="e.g. 1234 5678 9123 0000">
+          </div>
+          <p id="number_blank_error" class="error hide">Can't be blank</p>
+          <p id="number_error" class="error hide">Wrong format, numbers only</p>
+          <p id="number_invalid" class="error hide">invalid</p>
+        </div>
+        <div class="line3">
+          <div class="date">
+            <p>EXP. DATE (MM/YY)</p>
+            <div class="date_input">
+              <div class="input_border M">
+                <input min="1" max="12" maxlength="2" onkeyup="Show()" id="month_input" type="number" class="month" placeholder="MM">
+              </div>
+              <div class="input_border Y">
+                <input min="26" maxlength="2" onkeyup="Show()" id="year_input" type="number" class="year" placeholder="YY">
+              </div>
+            </div>
+            <p id="date_error" class="error hide">Can't be blank</p>
+            <p id="date_invalid" class="error hide">invalid</p>
+          </div>
+          <div class="code">
+            <p>CVC</p>
+            <div class="input_border code_border">
+              <input maxlength="3" minlength="3" onkeyup="Show()" id="cvc_input" type="number" placeholder="e.g. 123">
+            </div>
+            <p id="cvc_error" class="error hide">Can't be blank</p>          
+            <p id="cvc_invalid" class="error hide">invalid</p>          
+          </div>
+        </div>
+        <div class="line4">
+          <button type="button" onclick="Submit()" id="btn">Confirm</button>
+        </div>    
+      </form>
+    </div>
+
+  <!-- Completed state start -->
+
+    <div class="thank_you hide">
+      <img src="images/icon-complete.svg" alt="check icon">
+      <p class="title">THANK YOU!</p>
+      <p class="details">We've added your card details</p>
+      <button type="button">Continue</button>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
